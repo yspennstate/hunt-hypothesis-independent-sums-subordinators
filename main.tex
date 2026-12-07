@@ -1,0 +1,193 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+
+\title[Hunt's hypothesis under sums and products]{Hunt's hypothesis is not preserved by independent sums or products of subordinators}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Hunt's hypothesis (H) for a Markov process asks that every semipolar set be polar. Hu and Sun asked whether (H) is preserved when two independent L\'evy processes satisfying (H) are added, and whether it holds for the planar process formed by two independent such processes. Sun has answered both questions in the negative~\cite{Sun2}. We give a short proof of the same answers. We show that any driftless subordinator whose L\'evy measure dominates a gamma L\'evy measure is the sum in law of two independent driftless subordinators, each satisfying Rao's sufficient condition for (H). Applied to Sun's process, this gives two independent subordinators with (H) whose sum fails (H); projecting onto the diagonal, their planar product also fails (H). Both conclusions rest on Sun's theorem that this process fails (H). We also give a second proof of (H) for the summands through the energy criterion and an explicit planar measure that witnesses the failure for the product.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $X$ be a L\'evy process on $\R^d$. A set is \emph{semipolar} if it is a countable union of thin sets and \emph{polar} if $X$ a.s.\ never hits it from any starting point. Hunt's hypothesis (H) says that every semipolar set is polar. It plays a central role in potential theory, and the survey of Hu and Sun~\cite{HS} collects what is known for L\'evy processes. A subordinator with positive drift fails (H)~\cite[Proposition~3.2]{HS}, and whether every subordinator with zero drift and infinite L\'evy measure satisfies (H) is a question of Hu and Sun~\cite[Question~5]{HS} related to Getoor's conjecture. Sun~\cite{Sun} has recently constructed a driftless, infinite-activity subordinator that fails (H)~\cite[Theorem~1.1]{Sun}.
+
+Two of the questions in~\cite{HS} concern stability. Question~7 asks whether $X_0+X_1$ satisfies (H) when $X_0,X_1$ are independent L\'evy processes that each satisfy (H); Hu and Sun proved this under a domination condition between the two processes~\cite[Theorem~2.16]{HS}. The example below cannot satisfy the hypotheses of~\cite[Theorem~2.16]{HS} in either labelling, since its sum fails (H). Questions~4 and~4$'$ ask the same for the product process $(X_0,X_1)$ on $\R^2$. Sun~\cite[Theorem~1.3]{Sun2} answered both negatively: with $m=2$, in the variant whose sum has the law of the subordinator of~\cite{Sun}, his theorem gives Theorem~\ref{thm:sum} and Corollary~\ref{cor:product} below, and~\cite[Proposition~7.1]{Sun2} shows that the hypotheses of the sum theorem of Hu and Sun~\cite[Theorem~4.1]{HS18} fail in each ordering for his decomposition. Hu and Sun~\cite[Theorem~4.2]{HS16} had earlier decomposed every pure-jump subordinator of type $(\alpha,\beta)$ into two independent subordinators of the same type that both satisfy (H). We give a short self-contained proof of the two negative answers, conditionally on the failure of (H) for the subordinator of~\cite[Section~3.2]{Sun}, which is proved in~\cite[Section~5]{Sun}.
+
+\begin{theorem}\label{thm:sum}
+Assume that the subordinator $X$ of~\cite[Section~3.2]{Sun} fails (H), as proved in~\cite[Section~5]{Sun} (proof of Theorem~1.1 there). There are independent driftless real subordinators $X_0$ and $X_1$, each satisfying (H), such that $X_0+X_1$ has the law of the subordinator $X$ of~\cite[Section~3.2]{Sun} (L\'evy measure~\cite[(3.3)]{Sun}, for any fixed admissible smoothing profile). In particular $X_0+X_1$ fails (H).
+\end{theorem}
+
+\begin{corollary}\label{cor:product}
+For the same $X_0,X_1$, the planar process $Z=(X_0,X_1)$ fails (H).
+\end{corollary}
+
+Our proof rests on a splitting lemma (Lemma~\ref{lem:split}), a special case of~\cite[Proposition~3.1]{Sun2}. Splitting a L\'evy measure into equal halves gives two time changes of the original process, so both halves fail (H) as well. Instead, we give each summand half of a gamma L\'evy measure, which supplies transition densities and a real exponent growing to infinity, and distribute the remaining jumps over successive intervals of jump sizes, alternating between the two summands. The intervals are chosen so that for long stretches of frequencies each summand sees no jumps of intermediate size, which keeps the imaginary part of its exponent bounded where its real part is bounded; this is the quantitative input to Rao's criterion~\cite{Rao}.
+
+The decomposition and the property (H) of each summand are proved here without~\cite{Sun}; only the failure of (H) for the sum uses it. What this paper adds to~\cite{Sun2} is a short proof by a gamma background, a second proof of (H) for the summands through the energy criterion (Remark~3.2), and an explicit planar witness measure for the product (Remark~4.1). The criteria we quote from the survey~\cite{HS} are due to Hu and Sun~\cite[Theorem~4.1]{HS18} (sums) and Hu, Sun and Zhang~\cite[Theorem~5.1]{HSZ15} (energy).
+
+\section{Notation and criteria}
+
+For a driftless subordinator with L\'evy measure $\Pi$ we write $\E e^{i\xi X_t}=e^{-t\psi(\xi)}$, so that
+\[
+\psi(\xi)=\int_{(0,\infty)}\bigl(1-e^{i\xi x}\bigr)\,\Pi(dx),\qquad \re\psi\ge 0.
+\]
+Put $A=1+\re\psi$ and $b=\im\psi$. We use two criteria, both stated in~\cite{HS}.
+
+\emph{Rao's condition}~\cite[Theorem~2]{Rao}, see also~\cite[Theorem~2.3]{HS}. Suppose $X$ has resolvent densities and there is an increasing $f\colon[1,\infty)\to[1,\infty)$ with $|1+\psi|\le A\,f(A)$ and $\int^\infty du/(u f(u))=\infty$. Then $X$ satisfies (H). A nondecreasing $f$ suffices: $\tilde f(u)=f(u)+1-1/u$ is strictly increasing, satisfies $|1+\psi|\le A\tilde f(A)$, and $\tilde f\le2f$, so the integral still diverges.
+
+\emph{Energy criterion}~\cite[Theorems~2.4 and~4.2]{HS}. Let $X$ on $\R^d$ have resolvent densities, put $K_\lambda=\re(\lambda+\psi)^{-1}$ and $E_\lambda(\mu)=\int K_\lambda|\hat\mu|^2\,d\xi$. Then $X$ satisfies (H) if and only if $\lim_{\lambda\to\infty}E_\lambda(\mu)=0$ for every finite positive measure $\mu$ with $E_1(\mu)<\infty$. Both this criterion and Rao's condition above rest on~\cite[Theorem~1]{Rao}.
+
+\section{The splitting lemma}
+
+\begin{lemma}\label{lem:split}
+Let $\Pi$ be the L\'evy measure of a driftless subordinator without killing, and suppose $\Pi\ge g$ with $g(dx)=c\,e^{-\beta x}\,dx/x$ for some $c,\beta>0$. Then the subordinator is equal in law to $X_0+X_1$, with $X_0,X_1$ independent driftless subordinators that both satisfy Rao's condition, and hence (H).
+\end{lemma}
+
+\begin{proof}
+Write $\rho=\Pi-g$ and give each summand the measure $g/2$. The exponent of the half-gamma part is $\gamma(\xi)=\frac c2\log(1-i\xi/\beta)$, so
+\[
+\re\gamma(\xi)=\tfrac c4\log\bigl(1+\xi^2/\beta^2\bigr),\qquad |\im\gamma(\xi)|\le D:=\tfrac{c\pi}{4}.
+\]
+At time $t>0$ this part has a gamma density with shape $ct/2$ and rate $\beta$. Convolving with any independent jump part gives a transition density, and integrating against $e^{-\lambda t}$ gives resolvent densities for every $\lambda>0$.
+
+\emph{Allocation of $\rho$.} Call the summands $0$ and $1$. Set $r_0=1$, $L_{-1}=1$, and give $[1,\infty)$ to summand $0$. At step $n\ge0$ let $i=n\bmod 2$; summand $i$ is protected at step $n$. Set, in this order,
+\[
+M_n=\rho([r_n,\infty)),\quad H_n=2+D+M_n,\quad L_n=L_{n-1}e^{H_n^2},\quad R_n=\beta e^{2L_n/c},
+\]
+where $M_n<\infty$ because $r_n>0$. Choose $0<r_{n+1}<r_n/2$ with $R_n\int_{(0,r_{n+1})}x\,\rho(dx)\le 1$, possible since $\int_{(0,1)}x\,\rho(dx)<\infty$, and give $[r_{n+1},r_n)$ to summand $1-i$. As $r_n\downarrow0$, all of $\rho$ is allocated. The two L\'evy measures define independent driftless subordinators whose sum has L\'evy measure $\Pi$ and no drift, hence the required law.
+
+\emph{The key bound.} Fix a summand with exponent $\psi$, and a step $n$ at which it is protected. We claim that for every $\xi$,
+\begin{equation}\label{eq:key}
+A(\xi)\le L_n \ \Longrightarrow\ |b(\xi)|\le D+M_n+1=H_n-1.
+\end{equation}
+Every jump contributes a nonnegative real part, so $A\ge 1+\re\gamma$, and $A\le L_n$ forces $|\xi|\le R_n$. The jumps of size at least $r_n$ contribute at most $M_n$ to $|b|$, since $|\sin|\le1$. The jumps of size below $r_{n+1}$ contribute at most $|\xi|\int_{(0,r_{n+1})}x\,\rho(dx)\le1$. The interval $[r_{n+1},r_n)$ belongs to the other summand. Adding $|\im\gamma|\le D$ gives~\eqref{eq:key}.
+
+\emph{Rao's condition.} For $u\ge1$ let $f(u)=\sup\{|1+\psi(\xi)|/A(\xi):A(\xi)\le u\}$. The set $\{A\le u\}$ contains $0$ and is compact because $\re\gamma\to\infty$, so $f$ is finite, nondecreasing and at least $1$, and $|1+\psi|\le A f(A)$ by definition. At a protected step, \eqref{eq:key} and $A\ge1$ give $|1+\psi|/A\le 1+|b|\le H_n$ on $\{A\le L_n\}$, so $f(L_n)\le H_n$ and
+\[
+\int_{L_{n-1}}^{L_n}\frac{du}{u f(u)}\ \ge\ \frac{\log(L_n/L_{n-1})}{H_n}=H_n\ \ge2.
+\]
+Each summand is protected at infinitely many steps, and these intervals have disjoint interiors, so $\int^\infty du/(uf(u))=\infty$. Rao's condition holds.
+\end{proof}
+
+\begin{remark}
+The energy criterion gives a second proof that each summand satisfies (H). Along the protected steps take $\lambda=L_n$. If $A\le\lambda$ then $b^2\le(H_n-1)^2\le\lambda$ by~\eqref{eq:key}, since $L_n\ge e^{H_n^2}\ge H_n^2$, so $1/K_1=A+b^2/A\le2\lambda$ while $K_\lambda\le1/\lambda$. If $A\ge\lambda$, then $T=A+\lambda-1\in[A,2A]$ (because $1\le\lambda\le A$) and
+\[
+\frac{K_\lambda}{K_1}=\frac TA\cdot\frac{A^2+b^2}{T^2+b^2}\le2.
+\]
+So $K_\lambda\le2K_1$ along this sequence, and since $K_\lambda\to0$ pointwise, dominated convergence gives $E_\lambda(\mu)\to0$ whenever $E_1(\mu)<\infty$. The limit exists for every such $\mu$, since $E_\lambda(\mu)$ is nonincreasing in $\lambda$ for positive $\mu$ (the argument of~\cite[(5.4)]{Sun} uses only positivity; see also~\cite[Theorem~2.4]{HS}), so it is $0$.
+\end{remark}
+
+\section{Proofs of Theorem~\ref{thm:sum} and Corollary~\ref{cor:product}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sum}]
+By~\cite[equation~(3.3)]{Sun}, the L\'evy measure $\Pi$ of Sun's subordinator is a sum of nonnegative terms one of which has density $e^{-x}\log(1+1/x)/x$ on $(0,\infty)$. For $x>0$,
+\[
+\log(1+1/x)\ \ge\ \frac{1}{1+x}\ \ge\ e^{-x},
+\]
+the first inequality because $1/(1+t)\ge 1/(1+1/x)$ for $t\in[0,1/x]$ and the second because $e^x\ge1+x$. Hence $\Pi\ge e^{-2x}\,dx/x$, and Lemma~\ref{lem:split} applies with $c=1$ and $\beta=2$. It gives independent driftless subordinators $X_0,X_1$ with (H) whose sum has the law of Sun's process, which fails (H) by the assumption, proved in~\cite[Section~5]{Sun}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:product}]
+The orthogonal projection of $Z$ onto the line spanned by $(1,1)$ has coordinate $(X_0+X_1)/\sqrt2$. A projection of a L\'evy process satisfying (H) satisfies (H)~\cite[Lemma~3.1]{HS}, and scaling by $\sqrt2$ preserves (H). So (H) for $Z$ would give (H) for $X_0+X_1$, contradicting Theorem~\ref{thm:sum}. This implication between the two questions is noted in~\cite[Remark~5.1(ii)]{HS}.
+\end{proof}
+
+\begin{remark}
+A planar measure that witnesses the failure can be written down. Let $S$ have Sun's law $\nu$ of~\cite[(4.4)]{Sun}, and let $U$ be independent with characteristic function $h(s)=\max(1-|s|,0)$. Let $\mu$ be the law of $(S+U,-U)$, so $\hat\mu(\xi,\eta)=\hat\nu(\xi)h(\eta-\xi)$. Sun's L\'evy measure $\Pi$ has a finite first moment $m$, and the L\'evy measure $\Pi_1$ of $X_1$ satisfies $\Pi_1\le\Pi$, so $\int x\,\Pi_1(dx)\le m$ and $|\psi_1(\xi+s)-\psi_1(\xi)|\le m|s|$. The process $Z$ has transition densities $p^0_t\otimes p^1_t$, hence resolvent densities on $\R^2$; and with $d=1+m/\lambda$ the planar kernel at $(\xi,\xi+s)$, $|s|\le1$, is within a factor $d^{\pm3}$ of the kernel of $X_0+X_1$ at $\xi$. Changing variables to $(\xi,s)$ and using $\int h^2=2/3$,
+\[
+\tfrac23 d^{-3}E_\lambda^{X_0+X_1}(\nu)\le E_\lambda^{Z}(\mu)\le\tfrac23 d^{3}E_\lambda^{X_0+X_1}(\nu).
+\]
+Since $d\to1$, $\lim_\lambda E^Z_\lambda(\mu)=\frac23\lim_\lambda E^{X_0+X_1}_\lambda(\nu)$, which is finite by monotonicity and positive by~\cite[Proposition~5.3]{Sun}. At $\lambda=1$ the display, with $E_1(\nu)<\infty$ from~\cite[Proposition~5.2]{Sun}, gives $E^Z_1(\mu)<\infty$.
+\end{remark}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The script \texttt{code/check\_kernels.py} and its output \texttt{data/kernel\_check.tsv} check the kernel comparison of the remark after Lemma~\ref{lem:split} in exact rational arithmetic at 255 cases (222 distinct points; 33 points on the boundary between the two regions are counted in both) and one out-of-hypothesis control; they test the algebra at those points only.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. The splitting lemma, the theorem and the corollary, with their proofs, were produced by agents running OpenAI's Codex (GPT-6.2) and recorded in dated notes. Codex and Claude agents audited the proofs and reported no error, an agent running Anthropic's Claude wrote this text from those records, and an independent Claude referee checked it. No proof assistant was used. The questions are due to Hu and Sun~\cite{HS}; the subordinator failing (H) and its properties are due to Sun~\cite{Sun}, and the sufficient condition used for the summands is due to Rao~\cite{Rao}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{HS}
+Z.-C.~Hu and W.~Sun,
+\emph{Hunt's hypothesis (H) for Markov processes: survey and beyond},
+Acta Math. Sin. (Engl. Ser.) \textbf{37} (2021), 491--508. \url{https://doi.org/10.1007/s10114-021-9343-7}; numbering follows arXiv:1908.06825v1.
+
+\bibitem{HS16}
+Z.-C.~Hu and W.~Sun,
+\emph{Further study on Hunt's hypothesis (H) for L\'evy processes},
+Sci. China Math. \textbf{59} (2016), 2205--2226. \url{https://doi.org/10.1007/s11425-015-0600-2}
+
+\bibitem{HS18}
+Z.-C.~Hu and W.~Sun,
+\emph{Hunt's hypothesis (H) for the sum of two independent L\'evy processes},
+Commun. Math. Stat. \textbf{6} (2018), 227--247. \url{https://doi.org/10.1007/s40304-018-0136-y}
+
+\bibitem{HSZ15}
+Z.-C.~Hu, W.~Sun and J.~Zhang,
+\emph{New results on Hunt's hypothesis (H) for L\'evy processes},
+Potential Anal. \textbf{42} (2015), 585--605. \url{https://doi.org/10.1007/s11118-014-9446-1}
+
+\bibitem{Rao}
+M.~Rao,
+\emph{Hunt's hypothesis for L\'evy processes},
+Proc. Amer. Math. Soc. \textbf{104} (1988), 621--624. \url{https://doi.org/10.1090/S0002-9939-1988-0962838-6}
+
+\bibitem{Sun}
+W.~Sun,
+\emph{Counterexamples to the pure-jump formulation of Getoor's conjecture},
+preprint, 2026, \url{https://arxiv.org/abs/2612.00628}.
+
+\bibitem{Sun2}
+W.~Sun,
+\emph{Hunt's hypothesis for subordinators between two powers and for independent sums},
+preprint, 2026. \url{https://arxiv.org/abs/2612.04954}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
